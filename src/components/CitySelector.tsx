@@ -40,7 +40,7 @@ export function CitySelector({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white/60 via-emerald-50/60 to-teal-50/60 dark:from-gray-900/60 dark:via-emerald-900/60 dark:to-teal-900/60 backdrop-blur-xl border border-white/30 dark:border-white/10 shadow-2xl">
+    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white/60 via-emerald-50/60 to-teal-50/60 dark:from-neutral-900/80 dark:via-neutral-900/60 dark:to-neutral-800/60 backdrop-blur-xl border border-white/30 dark:border-white/8 shadow-2xl">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-15">
         <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-emerald-400/15 to-teal-400/15 rounded-full translate-x-32 -translate-y-32"></div>
@@ -58,10 +58,10 @@ export function CitySelector({
               <div className="absolute -top-2 -right-2 w-6 h-6 bg-gradient-to-r from-violet-400 to-purple-500 rounded-full animate-pulse shadow-lg"></div>
             </div>
             <div>
-              <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-emerald-800 to-teal-800 dark:from-white dark:via-emerald-200 dark:to-teal-200 bg-clip-text text-transparent mb-2">
+              <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-emerald-800 to-teal-800 dark:from-gray-100 dark:via-emerald-300 dark:to-teal-300 bg-clip-text text-transparent mb-2">
                 {translations.manageCitiesTitle}
               </h2>
-              <p className="text-lg text-gray-600 dark:text-gray-400">Customize your world clock experience</p>
+              <p className="text-lg text-gray-600 dark:text-gray-400">{translations.manageCitiesSubtitle}</p>
             </div>
           </div>
           <button
@@ -77,7 +77,7 @@ export function CitySelector({
         <div className="mb-10">
           <div className="flex items-center space-x-3 mb-6">
             <Globe className="text-emerald-600 dark:text-emerald-400" size={24} />
-            <h3 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-emerald-800 to-teal-800 dark:from-white dark:via-emerald-200 dark:to-teal-200 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-emerald-800 to-teal-800 dark:from-gray-100 dark:via-emerald-300 dark:to-teal-300 bg-clip-text text-transparent">
               {translations.selectedCities} ({selectedCities.length})
             </h3>
           </div>
@@ -98,7 +98,8 @@ export function CitySelector({
                 </div>
                 <button
                   onClick={() => onRemoveCity(city.id)}
-                  className="p-2 text-red-500 hover:text-red-700 hover:bg-red-100 dark:hover:bg-red-900/30 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100 hover:scale-110"
+                  aria-label={`${language === 'ko' ? city.nameKo : city.name} 삭제`}
+                  className="p-2 text-red-500 hover:text-red-700 hover:bg-red-100 dark:hover:bg-red-900/30 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100 focus:opacity-100 hover:scale-110"
                 >
                   <X size={18} />
                 </button>

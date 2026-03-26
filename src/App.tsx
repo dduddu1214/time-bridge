@@ -30,24 +30,23 @@ function App() {
     }
   }, [isDark]);
 
-  // 기존 도시 데이터에 한국어 필드가 없을 경우 업데이트
+  // 기존 도시 데이터에 한국어 필드가 없을 경우 업데이트 (최초 마운트 시 1회만)
   useEffect(() => {
+    let needsUpdate = false;
     const updatedCities = selectedCities.map(city => {
       const defaultCity = ALL_CITIES.find(dc => dc.id === city.id);
       if (defaultCity && (!city.nameKo || !city.countryKo)) {
-        return {
-          ...city,
-          nameKo: defaultCity.nameKo,
-          countryKo: defaultCity.countryKo
-        };
+        needsUpdate = true;
+        return { ...city, nameKo: defaultCity.nameKo, countryKo: defaultCity.countryKo };
       }
       return city;
     });
-    
-    if (JSON.stringify(updatedCities) !== JSON.stringify(selectedCities)) {
+
+    if (needsUpdate) {
       setSelectedCities(updatedCities);
     }
-  }, [selectedCities, setSelectedCities]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleAddCity = (city: City) => {
     if (!selectedCities.some(c => c.id === city.id)) {
@@ -72,7 +71,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-blue-900 dark:to-indigo-900 transition-all duration-700">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-950 dark:via-gray-900 dark:to-neutral-900 transition-all duration-700">
       {/* Background Pattern */}
       <div className="fixed inset-0 opacity-20">
         <div 
@@ -82,25 +81,25 @@ function App() {
       </div>
 
       {/* Header */}
-      <header className="relative bg-gradient-to-r from-white/60 via-blue-50/60 to-indigo-50/60 dark:from-gray-900/60 dark:via-blue-900/60 dark:to-indigo-900/60 backdrop-blur-xl shadow-2xl border-b border-white/30 dark:border-white/10">
+      <header className="relative bg-gradient-to-r from-white/60 via-blue-50/60 to-indigo-50/60 dark:from-gray-900/80 dark:via-gray-900/60 dark:to-neutral-900/60 backdrop-blur-xl shadow-2xl border-b border-white/30 dark:border-white/8">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between h-24">
             <div className="flex items-center space-x-6">
               <div className="relative">
                 <div className="relative">
-                  <ClockIcon className="text-blue-600 dark:text-blue-400 drop-shadow-2xl" size={42} />
-                  <div className="absolute inset-0 text-blue-600 dark:text-blue-400 blur-xl opacity-30">
+                  <ClockIcon className="text-blue-600 dark:text-purple-400 drop-shadow-2xl" size={42} />
+                  <div className="absolute inset-0 text-blue-600 dark:text-purple-400 blur-xl opacity-30">
                     <ClockIcon size={42} />
                   </div>
                 </div>
               </div>
               <div>
-                <h1 className="text-4xl font-black bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
+                <h1 className="text-4xl font-black bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-purple-400 dark:via-pink-400 dark:to-amber-400 bg-clip-text text-transparent mb-2">
                   {t.appTitle}
                 </h1>
                 <div className="flex items-center space-x-2">
                   <Sparkles className="text-purple-500 dark:text-purple-400" size={16} />
-                  <p className="text-sm font-semibold text-gray-600 dark:text-gray-400">Global Time, Simplified</p>
+                  <p className="text-sm font-semibold text-gray-600 dark:text-gray-400">{t.appSubtitle}</p>
                 </div>
               </div>
             </div>
@@ -108,6 +107,7 @@ function App() {
             <div className="flex items-center space-x-4">
               <button
                 onClick={toggleTimeFormat}
+                aria-label={is24Hour ? 'Switch to 12-hour format' : 'Switch to 24-hour format'}
                 className="relative group px-6 py-3 text-sm font-bold bg-gradient-to-r from-white/30 to-white/20 dark:from-black/30 dark:to-black/20 backdrop-blur-xl text-gray-700 dark:text-gray-300 rounded-2xl hover:from-white/40 hover:to-white/30 dark:hover:from-black/40 dark:hover:to-black/30 transition-all duration-500 border border-white/40 dark:border-white/20 hover:scale-105 hover:shadow-xl shadow-lg"
               >
                 {is24Hour ? '24H' : '12H'}
@@ -122,14 +122,17 @@ function App() {
       </header>
 
       {/* Navigation */}
-      <nav className="relative bg-gradient-to-r from-white/40 via-blue-50/40 to-indigo-50/40 dark:from-gray-900/40 dark:via-blue-900/40 dark:to-indigo-900/40 backdrop-blur-xl border-b border-white/20 dark:border-white/5 shadow-xl">
+      <nav className="relative bg-gradient-to-r from-white/40 via-blue-50/40 to-indigo-50/40 dark:from-gray-900/50 dark:via-gray-900/40 dark:to-neutral-900/40 backdrop-blur-xl border-b border-white/20 dark:border-white/5 shadow-xl">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex space-x-12">
+          <div className="flex space-x-12" role="tablist" aria-label="Navigation">
             <button
+              role="tab"
+              aria-selected={activeTab === 'clock'}
+              aria-controls="panel-clock"
               onClick={() => setActiveTab('clock')}
               className={`relative flex items-center space-x-3 py-8 px-2 font-bold text-base transition-all duration-500 ${
                 activeTab === 'clock'
-                  ? 'text-blue-600 dark:text-blue-400'
+                  ? 'text-blue-600 dark:text-purple-400'
                   : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
               }`}
             >
@@ -139,12 +142,15 @@ function App() {
                 <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-full shadow-lg"></div>
               )}
             </button>
-            
+
             <button
+              role="tab"
+              aria-selected={activeTab === 'settings'}
+              aria-controls="panel-settings"
               onClick={() => setActiveTab('settings')}
               className={`relative flex items-center space-x-3 py-8 px-2 font-bold text-base transition-all duration-500 ${
                 activeTab === 'settings'
-                  ? 'text-blue-600 dark:text-blue-400'
+                  ? 'text-blue-600 dark:text-purple-400'
                   : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
               }`}
             >
@@ -161,9 +167,9 @@ function App() {
       {/* Main Content */}
       <main className="relative max-w-7xl mx-auto px-6 lg:px-8 py-16">
         {activeTab === 'clock' && (
-          <div className="animate-fade-in">
+          <div id="panel-clock" role="tabpanel" className="animate-fade-in">
             <div className="mb-12 text-center">
-              <h2 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 dark:from-white dark:via-blue-200 dark:to-purple-200 bg-clip-text text-transparent mb-4">
+              <h2 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 dark:from-gray-100 dark:via-purple-200 dark:to-pink-200 bg-clip-text text-transparent mb-4">
                 {t.worldClockTitle}
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
@@ -183,7 +189,7 @@ function App() {
         )}
 
         {activeTab === 'settings' && (
-          <div className="animate-fade-in">
+          <div id="panel-settings" role="tabpanel" className="animate-fade-in">
             <CitySelector
               availableCities={ALL_CITIES}
               selectedCities={selectedCities}
@@ -197,17 +203,17 @@ function App() {
       </main>
 
       {/* Footer */}
-      <footer className="relative bg-gradient-to-r from-white/40 via-blue-50/40 to-indigo-50/40 dark:from-gray-900/40 dark:via-blue-900/40 dark:to-indigo-900/40 backdrop-blur-xl border-t border-white/30 dark:border-white/10 mt-auto">
+      <footer className="relative bg-gradient-to-r from-white/40 via-blue-50/40 to-indigo-50/40 dark:from-gray-900/50 dark:via-gray-900/40 dark:to-neutral-900/40 backdrop-blur-xl border-t border-white/30 dark:border-white/8 mt-auto">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
           <div className="text-center">
             <div className="flex items-center justify-center space-x-3 mb-4">
               <div className="relative">
-                <ClockIcon className="text-blue-600 dark:text-blue-400" size={24} />
-                <div className="absolute inset-0 text-blue-600 dark:text-blue-400 blur-lg opacity-20">
+                <ClockIcon className="text-blue-600 dark:text-purple-400" size={24} />
+                <div className="absolute inset-0 text-blue-600 dark:text-purple-400 blur-lg opacity-20">
                   <ClockIcon size={24} />
                 </div>
               </div>
-              <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+              <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-purple-400 dark:via-pink-400 dark:to-amber-400 bg-clip-text text-transparent">
                 TimeBridge
               </span>
             </div>
@@ -215,7 +221,7 @@ function App() {
               {t.footerText}
             </p>
             <p className="text-sm text-gray-400 dark:text-gray-500 font-medium">
-              Made by devdduddu ❤️
+              {t.madeBy} ❤️
             </p>
           </div>
         </div>

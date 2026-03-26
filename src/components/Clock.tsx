@@ -1,6 +1,7 @@
 
 import { City, TimeData } from '../types';
 import { getTimeData } from '../utils/timeUtils';
+import { useCurrentTime } from '../hooks/useCurrentTime';
 import { CityCard } from './CityCard';
 import { Translations } from '../utils/translations';
 
@@ -14,7 +15,9 @@ interface ClockProps {
 }
 
 export function Clock({ cities, is24Hour, onRemoveCity, showRemoveButtons = false, translations, language }: ClockProps) {
-  const timeDataList: TimeData[] = cities.map(city => 
+  useCurrentTime(); // 매초 리렌더를 트리거하여 시간이 흘러가도록 함
+
+  const timeDataList: TimeData[] = cities.map(city =>
     getTimeData(city, is24Hour)
   );
 

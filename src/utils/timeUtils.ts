@@ -46,26 +46,31 @@ export function getTimeData(city: City, is24Hour: boolean): TimeData {
 
 export function convertTimeToAllTimezones(
   inputTime: string,
-  _fromTimezone: string,
+  fromTimezone: string,
   cities: City[],
   is24Hour: boolean
 ): TimeData[] {
   try {
     const [hours, minutes] = inputTime.split(':').map(Number);
-    
-    // Create a date in the source timezone
-    const sourceDate = new Date();
-    sourceDate.setHours(hours, minutes, 0, 0);
-    
-    // Convert to UTC first, then to each target timezone
-    const utcTime = new Date(sourceDate.toLocaleString("en-US", { timeZone: "UTC" }));
-    
+
+    // Build a date string in the source timezone and resolve it to a UTC timestamp.
+    // We start from "today" in the source timezone, then override hours/minutes.
+    const now = new Date();
+    const sourceNow = new Date(now.toLocaleString("en-US", { timeZone: fromTimezone }));
+    sourceNow.setHours(hours, minutes, 0, 0);
+
+    // Compute the offset between the source timezone and local so we can
+    // derive the real UTC milliseconds for the requested time.
+    const localNow = new Date(now.toLocaleString("en-US"));
+    const offsetMs = localNow.getTime() - sourceNow.getTime();
+    const utcMs = sourceNow.getTime() + offsetMs;
+
     return cities.map(city => {
-      const cityTime = new Date(utcTime.toLocaleString("en-US", { timeZone: city.timezone }));
+      const cityTime = new Date(new Date(utcMs).toLocaleString("en-US", { timeZone: city.timezone }));
       const formattedTime = formatTime(cityTime, is24Hour);
       const period = getTimePeriod(cityTime);
       const isWeekendDay = isWeekend(cityTime);
-      
+
       return {
         city,
         time: cityTime,
