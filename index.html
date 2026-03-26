@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>TimeBridge - 세계시계 & 타임존 변환기 | World Clock & Time Zone Converter</title>
+    <meta name="description" content="원격 팀을 위한 세계시계 앱. 여러 도시의 현재 시간을 한눈에 확인하고, 업무시간/휴식시간을 시각적으로 구분. World clock for remote teams — view current time across cities at a glance." />
+    <meta name="keywords" content="세계시계, 타임존, 시간 변환, 원격근무, 글로벌 협업, world clock, time zone converter, remote work, global collaboration, 시차 계산, meeting scheduler" />
+    <meta name="author" content="devdduddu" />
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow" />
+    <link rel="canonical" href="https://time-bridge.vercel.app/" />
+
+    <!-- Language Alternates -->
+    <link rel="alternate" hreflang="ko" href="https://time-bridge.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://time-bridge.vercel.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://time-bridge.vercel.app/" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/clock-icon.svg" />
+    <link rel="apple-touch-icon" href="/clock-icon.svg" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1917" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="TimeBridge" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://time-bridge.vercel.app/" />
+    <meta property="og:title" content="TimeBridge - 세계시계 & 타임존 변환기" />
+    <meta property="og:description" content="원격 팀을 위한 세계시계. 여러 도시의 현재 시간, 업무시간/야간 상태를 한눈에 확인하세요." />
+    <meta property="og:site_name" content="TimeBridge" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://time-bridge.vercel.app/" />
+    <meta name="twitter:title" content="TimeBridge - 세계시계 & 타임존 변환기" />
+    <meta name="twitter:description" content="원격 팀을 위한 세계시계. 여러 도시의 현재 시간, 업무시간/야간 상태를 한눈에 확인하세요." />
+
+    <!-- Naver / Korean Search Engines -->
+    <meta name="naver-site-verification" content="43c505e7f59dae9be4075c0a769b7dfd2a5297d3" />
+    <meta property="naverbot" content="index, follow" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "TimeBridge",
+      "alternateName": "타임브릿지",
+      "url": "https://time-bridge.vercel.app",
+      "description": "원격 팀과 글로벌 협업을 위한 세계시계 및 타임존 변환기. World clock and time zone converter for remote teams.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": ["ko", "en"],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "devdduddu",
+        "url": "https://github.com/dduddu1214"
+      },
+      "keywords": "세계시계, 타임존, world clock, time zone converter, remote work"
+    }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <h1>TimeBridge - 세계시계</h1>
+      <p>TimeBridge는 원격 팀을 위한 세계시계 앱입니다. 이 앱을 사용하려면 JavaScript를 활성화해주세요.</p>
+      <p>TimeBridge is a world clock app for remote teams. Please enable JavaScript to use this app.</p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
